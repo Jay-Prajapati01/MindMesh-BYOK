@@ -1,17 +1,23 @@
 # BYOK implementation status
 
-This copy preserves the existing project and is under development. Do not deploy as production-ready.
+This repository is under development and is not ready for public production or paid subscriptions.
 
-- Language generation and audio transcription require the selected user key; missing preferences fail closed. Instagram audio uses the same route.
-- Embeddings use the user’s Gemini key and the configured Gemini model and dimension. Set EMBEDDING_PROVIDER=gemini and use a fresh Qdrant collection with EMBEDDING_MODEL=gemini-embedding-2 and EMBEDDING_DIM=768. Existing indexes created with other models require re-indexing; never mix them. Per-user model migration is not implemented.
-- OCR and document extraction still include local processing. Provider-based OCR, complete provider coverage and end-to-end isolation review are not complete.
-- Free and Pro are shown on pricing; the Pro price is not decided. Payment checkout is not configured. Existing quota values require review; persistent storage limits are not yet implemented.
-- Configure authentication, a unique BYOK_ENCRYPTION_KEY and hosted services before use. Secrets and runtime data were intentionally not copied.
+## Implemented in the current code
 
-## Pricing and setup update
-- Free and Pro catalog now matches the pricing design; server-owned Pro grants use ₹199 and the specified monthly allowances. Plus grants remain available only for compatibility.
-- Provider-specific setup guides, feature setup dialogs and backend prerequisite checks were added. Gemini embeddings still require a compatible operator-configured index.
-- The migration 202612090001_byok_pricing.sql must be applied to a configured Supabase database before cloud idempotency is used. It has not been applied to a live database.
-- Live payment checkout and subscription renewals/cancellation are not implemented or configured; the Pro checkout remains unavailable. Existing promo grants are the only supported Pro activation.
-- Local quota locking works only within one Python process. The cloud counter uses Postgres; concurrent cloud, job retry, upload failure and user isolation need integration tests on the actual deployment. Quotas are reserved before enqueue, so failed enqueue or processing can consume allowance; refunds and automatic release are not implemented.
-- Provider connectivity, existing data/index migration, production secrets and end-to-end browser/device testing require real configured services. OCR provider routing and storage quotas remain incomplete.
+- Account-based web app and installable PWA, with an offline reconnect page.
+- Server-side encrypted provider-key storage, masked key metadata and provider routing preferences.
+- Language generation through supported Groq, Gemini, OpenAI, Anthropic and Mistral adapters; Groq speech transcription; and Gemini embeddings using the operator-configured index model and dimension.
+- Feature setup prompts and backend capability checks for the metered features, compare, and graph rebuild. Missing key configuration fails before those metered requests reserve an allowance.
+- Free and Pro public catalog: ₹0 and ₹199/month respectively, with the allowances in [pricing](PRICING_AND_BILLING.md). Existing Plus grants remain for compatibility but Plus is not publicly offered.
+- Per-period counters and an idempotency mechanism, with local and cloud implementations. Promo grants can temporarily provide Pro access.
+
+## Outstanding work and limits
+
+- **Payments:** live checkout, verified payment webhooks, subscription renewals and cancellation are not implemented or configured. Pro is not currently purchasable.
+- **Provider support:** provider-based OCR, broader transcription and embedding provider support, arbitrary per-user embedding model selection, and safe index migration are not complete. Existing extraction and OCR paths can use local processing.
+- **Embedding setup:** use a fresh compatible Gemini Qdrant collection and the configured Gemini model/dimension. Existing vectors from other models need re-indexing. Existing Modal startup validation requires BGE-M3 and conflicts with the current Gemini BYOK embedding route.
+- **Usage and failures:** local quota locking is per process. Cloud counters and request identifiers require integration testing against a real database. Reservations can remain consumed after enqueue or processing failures; automatic refunds are absent. Persistent storage limits are not implemented.
+- **Security and operations:** cloud multi-user isolation, backups and restore, key rotation, production configuration, data retention and user deletion need end-to-end verification and review.
+- **Deployment:** `202612090001_byok_pricing.sql` and preceding migrations are present in the repository; their presence does not mean they have been applied to a live database. Real provider credentials, user workflows and payment flows have not been verified end to end here.
+
+The [implementation plan](PRICING_BYOK_IMPLEMENTATION_PLAN.md) describes the target work. Refer to [setup](SETUP.md), [provider guide](BYOK_USER_GUIDE.md), and [operations](ARCHITECTURE_AND_OPERATIONS.md) for current usage and deployment context.

@@ -1,0 +1,102 @@
+# ---------- OS / editor ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# ---------- Env / secrets ----------
+.env
+.env.*
+!.env.example
+!*.env.example
+!deploy/.env.*.example
+# Local credential handoff files contain passwords and one-time promo codes.
+# Never commit or publish them.
+/credentials.md
+/backend/credentials.md
+/admin-portal-test-credentials.md
+/backend/admin-portal-test-credentials.md
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ---------- Node / Next.js ----------
+node_modules/
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+.eslintcache
+.npm/
+.pnpm-store/
+yarn-error.log*
+npm-debug.log*
+
+# ---------- Logs ----------
+*.log
+logs/
+
+# ---------- QA / test artifacts ----------
+.playwright-mcp/
+playwright-report/
+test-results/
+coverage/
+
+# ---------- Runtime data / models ----------
+data/
+# Android companion Room source is code, not runtime data.
+!android-companion/app/src/main/java/com/mindmesh/companion/data/
+!android-companion/app/src/main/java/com/mindmesh/companion/data/**
+uploads/
+media/
+qdrant_storage/
+ollama_data/
+*.gguf
+.modal/
+.modal.toml
+.cache/
+model-cache/
+models/
+downloads/
+tmp/
+*.safetensors
+*.onnx
+credentials*.json
+*service-role*.json
+supabase/.temp/
+mindmesh-backup-*.tar.gz
+
+# ---------- Android / Gradle (native companion) ----------
+# Local SDK path + dev secrets (API URL, Supabase keys). The committed
+# companion.properties.example is the template; never commit the real file.
+local.properties
+companion.properties
+# Signing keys and Firebase config — never commit these.
+*.keystore
+*.jks
+google-services.json
+# Build outputs and Gradle caches.
+*.apk
+*.aab
+android-companion/artifacts/
+android-companion/native-assemble-debug.log
+.gradle/
+.kotlin/
+build/
+
+# ---------- AI tooling ----------
+.claude/
+.cursor/
+.opencode/
